@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AkoI Connected</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="shortcut icon" href="assets/elements/icon.png" type="png">
+</head>
+<body>
+    <div id="cover">
+        <div id="splashScreen" class="splash">
+            <div class="filter"><span class="title">AkOI<br>Connected</span></div>
+        </div>
+        <div id="mainMenu">
+            <div class="filter">
+                <div class="topbar">
+                    <div id="burgerMenu">☰</div>
+                    <div id="bokbokEgg">bokbok Egg</div>
+                </div>
+                <div id="content">
+                    <span class="title">AkOI<br>Connected</span>
+                    <button id="playButton">PLAY</button>
+                    <button id="quitButton">QUIT</button>
+                </div>
+            </div>
+            <div id = "burgerContent">
+                <div class="options">
+                    <a id="settings">SETTINGS</a>
+                    <a id="glossary">GLOSSARY</a>
+                    <a id="aboutMenu">ABOUT</a>
+                </div>
+            </div>
+        </div>
+        <div id="aboutContent">
+            <div id="backAbout"></div>
+            <h1 class="Text">About the Game</h1>
+            <div class="about">AkOI Connected is an engaging mobile game created to protect and celebrate the rich linguistic heritage of Romblon Province. It focuses on the three major indigenous dialects: Asi, Onhan, and Ini.<br><br>What does "AkOI Connected" mean?<br>The name is a clever play on words. AkOI is an acronym where:<br>A stands for Asi<br>O stands for Onhan<br>I stands for Ini<br><br>When combined with "Connected," the name sounds like the Filipino phrase "Ako'y Connected" (meaning "I am Connected" or "I am linked"). This name reflects the game's mission: to connect people—to the heart of Romblon's culture through its languages.</div>
+            <div class="about">- The Team -<br><br>Karen T. Lachica<br>Jasmine R. Jamlid<br>Maria Czarina F. Maham<br>Cydrex Hanz J. Villanueva<br>Mafae Daniella Yvonne M. Fajutag<br><br></div>
+        </div>
+        <div id="settingsContent">
+            <div id="backSettings"></div>
+            <h1 class="Text">Settings</h1>
+            <span class="audio">Music<input type="range" min="0" max="1" step="0.01" value="1" class="slider" id="musicParam"></span>
+            <span class="audio">Sound<input type="range" min="0" max="1" step="0.01" value="1" class="slider" id="soundParam"></span>
+        </div>
+        <div id="pauseContent">
+            <div id="Container">
+                <h1 class="Text">Game Paused</h1>
+                <div id="pausemenubuttons">
+                    <div id="pausebutton1" class="pauseButtons">Resume</div>
+                    <div id="pausebutton2" class="pauseButtons">Main Menu</div>
+                </div>
+            </div>
+        </div>
+        <div id="glossaryContent">
+            <div id="backGlossary"></div>
+            <div id="Container">
+                <div id="labelGlossary">
+                    <div>
+                        <span id="glossaryLabel">Onhan Glossary</span>
+                        <span id="Text2">Learned Words✨</span>
+                    </div>
+                    <div class="Owner">ABI'S</div>
+                </div>
+                <div id="dialect1" class="dialectStyle">
+                </div>
+                <div id="dialect2" class="dialectStyle">
+                </div>
+                <div id="dialect3" class="dialectStyle">
+                </div>
+                <div id="glossaryNext"></div>
+                <div id="glossaryPrev"></div>
+            </div>
+        </div>
+        <!--Global Elements-->
+        <div id="dialogueBox" class="pausable">
+            <span id="dialogueContainer" class="pausable"></span>
+            <div id="dialogueNext" class="pausable"></div>
+            <div id="characterContainer" class="pausable">
+                <div id="mouthClose" class="pausable"></div>
+                <div id="mouthOpen" class="pausable"></div>
+            </div>
+        </div>
+        <div id="choices" class="pausable">
+            <div id="characterwithdialogue" class="pausable">
+                <div id="choicecharacterContainer" class="pausable"c>
+                    <div id="choicemouthClose" class="pausable"></div>
+                    <div id="choicemouthOpen" class="pausable"></div>
+                </div>
+                <div id="choiceDialogue" class="pausable"></div>
+            </div>
+            <div id="timerContainer" class="pausable"><div id="timerBar" class="pausable"></div></div>
+            <div id="choiceContainer" class="pausable">
+                <div id="choice1" class="pausable"></div>
+                <div id="choice2" class="pausable"></div>
+                <div id="choice3" class="pausable"></div>
+            </div>
+        </div>
+        <div id="loadingScreen">
+            <div class="filter">
+                <div id="abiRun">
+                    <div class="frameContainer">
+                        <div id="frame1"></div>
+                        <div id="frame2"></div>
+                        <div id="frame3"></div>
+                    </div>
+                </div>
+                <span class="Text">Loading...</span>
+                <div id="loadingContainer"><div id="loadingBar"></div></div>
+            </div>
+        </div>
+        <div id="howtoplayscreen">
+            <div id="Container">
+                <h1 class="Text">How to Play</h1>
+                <div id="howtoplaybuttons">
+                    <div id="directions"></div>
+                    <div id="howtoplaybutton" class="howtoplayButtons">Let's Go!</div>
+                </div>
+            </div>
+        </div>
+        <div id="gameResultScreen">
+            <div id="Container">
+                <h1 class="Text">Game Complete!</h1>
+                <div id="gameresultbuttons">
+                    <div id="successImg"></div>
+                    <div id="scoreFeedback">YOU SUCCESSFULLY COMPLETED! PROCEED TO THE NEXT LOCATION!</div>
+                    <div id="gameResultContent" class="results">
+                        <div id="gameResultScore" class="pixel">Score: -</div>
+                        <div class="pixel">i</div>
+                        <div id="gameResultGlossaryAdded" class="pixel">Glossary Words Obtained: -</div>
+                    </div>
+                    <div id="gameresultbutton" class="gameresultButtons">Continue</div>
+                </div>
+            </div>
+        </div>
+        <div id="pauseButton"></div>
+        <div id="map" class="pausable">
+            <div id="filter" class="pausable">'
+                <div class="map pausable">
+                    <div id="location1" class="pausable"><div id=locTag>Ferrol- ONHAN</div></div>
+                    <div id="location2" class="pausable"><div id=locTag>Looc- ONHAN</div></div>
+                    <div id="location3" class="pausable"><div id=locTag>Alcantara- ONHAN</div></div>
+                    <div id="location4" class="pausable"><div id=locTag>San Agustin- INI</div></div>
+                    <div id="location5" class="pausable"><div id=locTag>Calatrava- ASI</div></div>
+                    <div id="location6" class="pausable"><div id=locTag>San Andres- ONHAN</div></div>
+                    <div id="location7" class="pausable"><div id=locTag>Odiongan- ASI</div></div>
+                </div>
+            </div>
+        </div>
+        <div id="notification">
+            <div id="notifLogo"></div>
+            <div id="notifText">NEW WORD ADDED! See Glossary...</div>
+        </div>
+        <!--Cutscene Elements-->
+        <div id="cutscenePanelOne" class="pausable">
+            <div class="shipContainer" class="pausable"><img src="assets/elements/boat.png" class="ship pausable"></div>
+        </div>
+        <div id="cutscenePanelTwo" class="pausable">
+            <div class="prop pausable">
+                <div id="letterOpen" class="pausable"></div>
+                <div id="letterClose" class="pausable"></div>
+                <div id="phoneRinging" class="pausable"></div>
+                <div id="phoneAnswered" class="pausable"></div>
+            </div>
+        </div>
+        <div id="cutscenePanelThree" class="pausable"></div>
+        <div id="cutscenePanelFour" class="pausable"></div>
+        <div id="cutscenePanelFive" class="pausable"></div>
+        <div id="cutscenePanelSix" class="pausable"></div>
+        <div id="cutscenePanelSeven" class="pausable"></div>
+        <div id="cutscenePanelEight" class="pausable"></div>
+        <div id="cutscenePanelNine" class="pausable"></div>
+        <div id="cutscenePanelTen" class="pausable"></div>
+        <div id="cutscenePanelCredits" class="pausable">
+            <div class="filter">
+                <div class="content" id="creditContent">
+                    <span class="title">AkOI<br>Connected</span>
+                    <div class="Text">A Romblon Dialect Learning App</div>
+                    <br><div class="Text" style="font-size: 24px;">- Development Team -</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Project Lead/Director</div>
+                    <div class="Text">Karen T. Lachica</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Game Designers</div>
+                    <div class="Text">Karen T. Lachica</div>
+                    <div class="Text">Maria Czarina F. Maham</div>
+                    <div class="Text">ItzGamerBonez</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Programmers/Developers</div>
+                    <div class="Text">Cydrex Hanz Vilanueva</div>
+                     <div class="Text">Maria Czarina F. Maham</div>
+
+                    <br><div class="Text" style="font-size: 20px;">UI/UX Designers</div>
+                    <div class="Text">Karen T. Lachica</div>
+                    <div class="Text">Maria Czarina F. Maham</div>
+                    <div class="Text">Jasmine Jamlid</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Graphics Artists/Illustrators</div>
+                    <div class="Text">HyperFan</div>
+                    <div class="Text">Karen T. Lachica</div>
+                    <div class="Text">Maria Czarina F. Maham</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Animators</div>
+                    <div class="Text">Hyperfan</div>
+                    <div class="Text">ItzGamerBonez</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Sound Designers</div>
+                    <div class="Text">Jasmine R. Jamlid</div>
+                    
+                    <br><div class="Text" style="font-size: 20px;">Voice Actors</div>
+                    <div class="Text">Maria Czarina F. Maham</div>
+                    <div class="Text">Paolo Magramo</div>
+                    <div class="Text">Ric Brylle Briones</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Writers / Narrative Designers</div>
+                    <div class="Text">Karen T. Lahica</div>
+                    <div class="Text">ItzGamerBonez</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Quality Assurance Testers</div>
+                    <div class="Text">OMADSO Group</div>
+
+                    <br><div class="Text" style="font-size: 24px;">- Special Contributors -</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Cultural and Language Consultants</div>
+                    <div class="Text">Sherwin M. Perlas, Ph. D</div>
+                    <div class="Text">Sir Mark Jehezreel A. Gabales</div>
+                    <div class="Text">Native speakers and community from ASI, ONHAN, INI groups</div>
+
+                    <br><div class="Text" style="font-size: 24px;">- Researchers -</div>
+
+                    <br><div class="Text" style="font-size: 20px;">AkOI Connected Team</div>
+                    <div class="Text">Karen T. Lachica</div>
+                    <div class="Text">Jasmine R. Jamlid</div>
+                    <div class="Text">Maria Czarina F. Maham</div>
+                    <div class="Text">Cydrex Hanz J. Villanueva</div>
+                    <div class="Text">Mafae Daniella Yvonne M. Fajutag</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Additional Artists and Freelancers</div>
+                    <div class="Text">HyperFan</div>
+                    <div class="Text">ItzGamerBonez</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Volunteers who helped Testing</div>
+                    <div class="Text">OMADSO Group</div>
+                    <div class="Text">Yumieh Doren</div>
+                    <div class="Text">Neji Cagurangan</div>
+                    <div class="Text">1st Year BSIT Students</div>
+                    <div class="Text">1st Year BMMA Students</div>
+                    <div class="Text">2nd Year BSIT Students</div>
+                    <div class="Text">2nd Year BMMA Students</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Beta Testers/Early Users</div>
+                    <div class="Text">Neji Cagurangan</div>
+                    <div class="Text">Paulo Pantas</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Tools & Technologies</div>
+                    <div class="Text">Visual Studio Code</div>
+                    <div class="Text">Apache Cordova</div>
+                    <div class="Text">ChatGPT</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Design or Editing Software</div>
+                    <div class="Text">Figma</div>
+                    <div class="Text">Canva</div>
+                    <div class="Text">IBS Paint</div>
+                    <div class="Text">Paint.NET</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Audio Recording Software</div>
+                    <div class="Text">Audacity</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Programming Frameworks</div>
+                    <div class="Text">HTML</div>
+                    <div class="Text">CSS</div>
+                    <div class="Text">JavaScript</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Partner Institutions/Organizations</div>
+                    <div class="Text">Romblon State University - Main Campus</div>
+                    <div class="Text">Ferrol National High School</div>
+
+                    <br><div class="Text" style="font-size: 20px;">Acknowledgements</div>
+                    <div class="Text" style="text-align: justify;">The AkOI Connected Team would like to express their deepest gratitude to the ASI, ONHAN, and INI communities, especially the native speakers who generously shared their knowledge and cultural insights for the content of AkOI Connected. The researchers are also grateful to all participants, testers, and respondents who took the time to engage with the system and provide meaningful feedback. The team expands their thank you for unwavering support from families, siblings, a special shout out to Zee, and Reem, and friends with their unfaltering support and cheer during the development.</div>
+                    
+                    <br><div class="Text" style="font-size: 20px;">Special Thanks To...</div>
+                    <div class="Text">To Paj's HQ, laptop, and OMADS beverage.</div>
+                </div>
+            </div>
+        </div>
+        <div id="cardFlipScreen" class="pausable">
+            <div class="Text">SCORE: <span id="scoreFlip">0</span></div>
+            <div class="flipCardsContainer" id="flipCardsGlobalParent">
+                <table>
+                    <tr>
+                        <td>
+                            <div class="card" id="flipCard1">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard2">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard3">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="card" id="flipCard4">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard5">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard6">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="card" id="flipCard7">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard8">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard9">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="card" id="flipCard10">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard11">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="card" id="flipCard12">
+                                <div class="card-inner">
+                                <div class="card-front">
+                                </div>
+                                <div class="card-back">
+                                    <p>Words✨</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div id="voiceChallengeScreen">
+            <div id="voiceChoicePanel">
+                <h1 class="Text"></h1>
+                <div id="voicePlaybackContainer">
+                    <div id="playbackButton">
+                        <div id="playBackframe1"></div>
+                        <div id="playBackframe2"></div>
+                        <div id="playBackframe3"></div>
+                    </div>
+                </div>
+                <div id="voiceChoices">
+                    <div id="voicetimerContainer" class="pausable"><div id="voicetimerBar" class="pausable"></div></div>
+                    <div id="voiceChoicebutton1" class="voiceChoiceButtons">bakawk</div>
+                    <div id="voiceChoicebutton2" class="voiceChoiceButtons">tiktilaok</div>
+                    <div id="voiceChoicebutton3" class="voiceChoiceButtons">cock</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts/script.js"></script>
+    <script src="scripts/cutscenes.js"></script>
+</body>
+</html>

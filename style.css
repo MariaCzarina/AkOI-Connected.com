@@ -1,0 +1,1887 @@
+@font-face {
+  font-family: "interItalic";
+  src: url("../assets/fonts/Inter-Italic-VariableFont.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "interVariable";
+  src: url("../assets/fonts/Inter-VariableFont.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IrishGrover";
+  src: url("../assets/fonts/IrishGrover-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "pixel";
+  src: url("../assets/fonts/pixel.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Glossary";
+  src: url("../assets/fonts/glossary.ttf") format("truetype");
+  font-display: swap;
+}
+@media (min-width: 240px) {
+  html {
+    user-select: none;
+  }
+  body {
+    background-color: black;
+    overflow: hidden;
+  }
+  #cover {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-column: 1fr;
+    grid-row: 1fr;
+    place-items: center;
+    overflow: hidden;
+  }
+  #splashScreen {
+    grid-area: 1/1;
+    z-index: 22;
+    background-image: url("../assets/backgrounds/bonbon.png");
+    background-size: cover;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    .filter {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 214, 79, 0.8);
+    }
+    .title {
+      font-family: "IrishGrover";
+      color: #983611;
+      font-size: 48px;
+    }
+  }
+  #mainMenu {
+    grid-area: 1/1;
+    z-index: 21;
+    display: flex;
+    background-image: url("../assets/backgrounds/bonbon.png");
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    .filter {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 214, 79, 0.8);
+    }
+    #content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .title {
+      margin-top: -55px;
+      font-family: "IrishGrover";
+      color: #983611;
+      font-size: 48px;
+    }
+    button {
+      display: flex;
+      cursor: pointer;
+      border: none;
+      overflow: visible;
+      color: #983611;
+      justify-content: center;
+      align-items: center;
+      font-family: "pixel";
+      width: 150px;
+      height: 30px;
+      background: url("../assets/elements/play_button.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      padding: 10px;
+      transition: filter 0.1s ease;
+    }
+    button:hover {
+      filter: brightness(1.2);
+    }
+    button:active {
+      filter: brightness(0.8);
+    }
+    .topbar {
+      z-index: 11;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 55px;
+      #burgerMenu {
+        position: absolute;
+        top: 5px;
+        left: 30px;
+        font-family: sans-serif;
+        font-weight: bold;
+        font-size: 35px;
+        color: #983611;
+        cursor: pointer;
+        transition: color ease 0.3s;
+      }
+      #bokbokEgg {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-family: "pixel";
+        color: #983611;
+      }
+    }
+    #burgerContent {
+      margin-left: -210px;
+      transition: margin-left ease 0.3s;
+      z-index: 10;
+      width: 200px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      background-color: #983611;
+      .options {
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        font-family: "pixel";
+        font-size: 25px;
+        gap: 5px;
+        a {
+          padding-left: 30px;
+          display: block;
+          text-decoration: none;
+          color: #eecc88;
+          cursor: pointer;
+        }
+
+        a:hover {
+          background-color: rgb(197, 78, 3);
+        }
+      }
+    }
+  }
+  #aboutContent {
+    display: none;
+    grid-area: 1/1;
+    background-color: #eecc88;
+    z-index: 26;
+    width: 100%;
+    height: 100%;
+    align-items: left;
+    text-align: center;
+    flex-direction: column;
+    transition: opacity ease 0.3s;
+    animation: fadeIn 0.3s ease;
+    overflow-y: scroll;
+    scrollbar-color: #983611 transparent;
+    scrollbar-width: thin;
+    #backAbout {
+      margin-top: 30px;
+      margin-left: 20px;
+      width: 10px;
+      height: 10px;
+      background: url("../assets/elements/back_button.png");
+      transform: scaleX(-1);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      cursor: pointer;
+      padding: 10px;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    }
+    .Text {
+      font-family: "IrishGrover";
+      color: #983611;
+      font-weight: normal;
+    }
+    .about {
+      margin-top: 30px;
+      align-self: center;
+      width: 200px;
+      color: #983611;
+      font-family: "pixel";
+      font-size: 18px;
+    }
+  }
+  #pauseContent {
+    display: none;
+    grid-area: 1/1;
+    background-color: #d9935f;
+    z-index: 24;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity ease 0.3s;
+    animation: fadeIn 0.3s ease;
+    #Container {
+      display: flex;
+      width: 80%;
+      height: 80%;
+      background-color: #ffbf7d;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 10px;
+    }
+    .Text {
+      position: absolute;
+      top: 80px;
+      font-family: "IrishGrover";
+      color: #983611;
+      font-weight: normal;
+    }
+    .pauseButtons {
+      margin-top: 30px;
+      color: #983611;
+      display: flex;
+      cursor: pointer;
+      border: none;
+      overflow: visible;
+      justify-content: center;
+      align-items: center;
+      font-family: "pixel";
+      width: 150px;
+      height: 30px;
+      background: url("../assets/elements/play_button.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      padding: 10px;
+      transition: filter 0.1s ease;
+    }
+  }
+  #howtoplayscreen {
+    display: none;
+    grid-area: 1/1;
+    background-color: #d9935f;
+    z-index: 25;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity ease 0.3s;
+    #Container {
+      display: flex;
+      width: 80%;
+      height: 80%;
+      background-color: #ffbf7d;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 10px;
+      .Text {
+        position: absolute;
+        top: 80px;
+        font-family: "IrishGrover";
+        color: #983611;
+        font-weight: normal;
+      }
+      #howtoplaybuttons {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        #directions {
+          display: flex;
+          width: 300px;
+          height: 400px;
+          background: transparent;
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          font-family: "pixel";
+          overflow-wrap: break-word;
+          justify-content: center;
+          color: #983611;
+          filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+        }
+        .howtoplayButtons {
+          margin-top: 5px;
+          color: rgb(152, 54, 17);
+          display: flex;
+          cursor: pointer;
+          justify-content: center;
+          align-items: center;
+          font-family: "pixel";
+          width: 150px;
+          height: 30px;
+          background: url("../assets/elements/play_button.png");
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          padding: 10px;
+          transition: filter 0.1s ease;
+        }
+      }
+    }
+  }
+  #voiceChallengeScreen {
+    display: none;
+    grid-area: 1/1;
+    background: url("../assets/backgrounds/oneCafe.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity ease 0.3s;
+    animation: pop-in 0.2s ease;
+    #voiceChoicePanel {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+      .Text {
+        position: absolute;
+        top: 80px;
+        font-family: "IrishGrover";
+        color: #983611;
+        font-weight: normal;
+      }
+      #voicePlaybackContainer {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        height: 100px;
+        margin-bottom: 20px;
+        filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+        #playbackButton {
+          display: flex;
+          position: relative;
+          width: 100px;
+          height: 100px;
+          transition: all linear 1s;
+          #playBackframe1 {
+            position: absolute;
+            left: 10px;
+            display: flex;
+            background: url("../assets/elements/volplay.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-size: 100% 100%;
+            width: 100%;
+            height: 100%;
+          }
+          #playBackframe2 {
+            position: absolute;
+            left: 10px;
+            display: none;
+            background: url("../assets/elements/vol2.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-size: 100% 100%;
+            width: 100%;
+            height: 100%;
+          }
+          #playBackframe3 {
+            position: absolute;
+            left: 10px;
+            display: none;
+            background: url("../assets/elements/vol3.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-size: 100% 100%;
+            width: 100%;
+            height: 100%;
+          }
+        }
+      }
+      #voiceChoices {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+        width: 100%;
+        #directions {
+          display: flex;
+          width: 300px;
+          height: 400px;
+          background: transparent;
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          font-family: "pixel";
+          overflow-wrap: break-word;
+          justify-content: center;
+          color: #983611;
+        }
+        #voicetimerContainer {
+          display: flex;
+          width: 94%;
+          max-width: 400px;
+          height: 10px;
+          background-color: #66240b;
+          border: 5px solid #983611;
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        #voicetimerBar {
+          height: 100%;
+          width: 0%;
+          background: lime;
+          border-radius: 10px 0 0 10px;
+          transition:
+            width 0.25s linear,
+            background 0.5s ease;
+        }
+        .voiceChoiceButtons {
+          margin-top: 5px;
+          color: #983611;
+          display: flex;
+          cursor: pointer;
+          justify-content: center;
+          align-items: center;
+          font-family: "pixel";
+          width: 90%;
+          height: 30px;
+          background: url("../assets/elements/play_button.png");
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          border-radius: 50px;
+          padding: 10px;
+          transition: all 0.2s ease;
+          animation: pop-in 0.2s ease;
+        }
+        #voiceChoicebutton1.wrong,
+        #voiceChoicebutton2.wrong,
+        #voiceChoicebutton3.wrong {
+          background-color: rgba(255, 0, 0, 0.5);
+          background-blend-mode: multiply;
+          transition: all ease-out 0.2s;
+        }
+        #voiceChoicebutton1.right,
+        #voiceChoicebutton2.right,
+        #voiceChoicebutton3.right {
+          background-color: rgba(0, 255, 0, 0.5);
+          background-blend-mode: multiply;
+          transition: all ease-out 0.2s;
+        }
+      }
+    }
+  }
+  #gameResultScreen {
+    display: none;
+    grid-area: 1/1;
+    background-color: #d9935f;
+    z-index: 25;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity ease 0.3s;
+    #Container {
+      display: flex;
+      width: 80%;
+      height: 80%;
+      background-color: #ffbf7d;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 10px;
+      .Text {
+        position: absolute;
+        top: 80px;
+        font-family: "IrishGrover";
+        color: #983611;
+        font-weight: normal;
+      }
+      #gameresultbuttons {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        #successImg {
+          display: flex;
+          width: 80%;
+          aspect-ratio: 1/1;
+          background: url("../assets/elements/gameComplete.png");
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          font-family: "pixel";
+          overflow-wrap: break-word;
+          justify-content: center;
+          color: #983611;
+          filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+        }
+        #scoreFeedback {
+          margin-top: 5px;
+          font-family: pixel;
+          color: #31ac0f;
+          font-size: 28px;
+        }
+        .results {
+          margin-top: 5px;
+          display: flex;
+          justify-content: space-evenly;
+          width: 100%;
+          .pixel {
+            font-family: pixel;
+            color: #983611;
+          }
+        }
+        .gameresultButtons {
+          margin-top: 5px;
+          color: #983611;
+          display: flex;
+          cursor: pointer;
+          justify-content: center;
+          align-items: center;
+          font-family: "pixel";
+          width: 150px;
+          height: 30px;
+          background: url("../assets/elements/play_button.png");
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          padding: 10px;
+          transition: filter 0.1s ease;
+        }
+      }
+    }
+  }
+  #glossaryContent {
+    display: none;
+    grid-area: 1/1;
+    background-color: #e9a85a;
+    z-index: 26;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity ease 0.3s;
+    animation: fadeIn 0.3s ease;
+    #backGlossary {
+      position: absolute;
+      top: 30px;
+      left: 20px;
+      width: 10px;
+      height: 10px;
+      background: url("../assets/elements/back_button.png");
+      transform: scaleX(-1);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      cursor: pointer;
+      padding: 10px;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    }
+    #Container {
+      display: flex;
+      position: relative;
+      width: 80%;
+      height: 550px;
+      background-color: #ebe5c4;
+      align-items: left;
+      text-align: center;
+      flex-direction: column;
+      justify-content: flex-start;
+      border-radius: 10px;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scrollbar-color: #983611 transparent;
+      scrollbar-width: thin;
+      #labelGlossary {
+        display: flex;
+        margin: 10px 10px 10px 10px;
+        align-items: center;
+        padding-bottom: 5px;
+        border-bottom: #bf8602 5px dashed;
+        #glossaryLabel {
+          display: flex;
+          font-family: "Glossary";
+          color: #545454;
+          font-weight: normal;
+          text-align: left;
+          font-size: 28px;
+        }
+        #Text2 {
+          display: flex;
+          font-family: "Glossary";
+          color: #545454;
+          font-weight: normal;
+          font-size: 24px;
+          text-align: left;
+        }
+        .Owner {
+          margin-left: 5px;
+          height: 40px;
+          padding: 5px;
+          padding-left: 10px;
+          padding-right: 10px;
+          border-radius: 10px;
+          background: #daa41a;
+          font-family: "Glossary";
+          color: #545454;
+          font-weight: normal;
+          text-align: left;
+          filter: drop-shadow(4px 4px 2px #b27d02);
+          font-size: 36px;
+        }
+      }
+    }
+    .dialectStyle {
+      font-family: "Glossary";
+      font-size: 24px;
+      color: #983611;
+      display: flex;
+      flex-direction: column;
+      div {
+        margin-left: 10px;
+        margin-right: 10px;
+        width: 100%;
+        border-bottom: #bf8602 5px dashed;
+        text-align: left;
+      }
+    }
+    #dialect1 {
+      display: flex;
+    }
+    #dialect2 {
+      display: none;
+    }
+    #dialect3 {
+      display: none;
+    }
+    #glossaryNext {
+      position: fixed;
+      bottom: 7.5%;
+      right: 50px;
+      width: 20px;
+      height: 20px;
+      background: url("../assets/elements/next_button.png");
+      transform: scaleX(-1);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      cursor: pointer;
+      transform: scaleX(1);
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    }
+    #glossaryPrev {
+      position: fixed;
+      bottom: 7.5%;
+      left: 50px;
+      width: 20px;
+      height: 20px;
+      background: url("../assets/elements/next_button.png");
+      transform: scaleX(-1);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      cursor: pointer;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    }
+  }
+  #settingsContent {
+    display: none;
+    grid-area: 1/1;
+    background-color: #eecc88;
+    z-index: 26;
+    width: 100%;
+    height: 100%;
+    align-items: left;
+    text-align: center;
+    flex-direction: column;
+    transition: opacity ease 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.3s ease;
+    #backSettings {
+      margin-top: 30px;
+      margin-left: 20px;
+      width: 10px;
+      height: 10px;
+      background: url("../assets/elements/back_button.png");
+      transform: scaleX(-1);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      cursor: pointer;
+      padding: 10px;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    }
+    .Text {
+      font-family: "IrishGrover";
+      color: #983611;
+      font-weight: normal;
+    }
+    .audio {
+      font-family: "pixel";
+    }
+    .slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 120px;
+      height: 4px;
+      background: #983611;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    /* Track */
+    .slider::-webkit-slider-runnable-track {
+      background: #983611;
+      height: 4px;
+      border-radius: 5px;
+    }
+    .slider::-moz-range-track {
+      background: #983611;
+      height: 4px;
+      border-radius: 5px;
+    }
+
+    /* Thumb */
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #983611; /* thumb color */
+      cursor: pointer;
+      margin-top: -4px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #983611;
+      cursor: pointer;
+    }
+  }
+  #cutscenePanelCredits {
+    display: none;
+    grid-area: 1/1;
+    z-index: 12;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-image: url("../assets/backgrounds/bonbon.png");
+    background-size: cover;
+    transition: opacity ease 0.3s;
+    gap: 20px;
+    .filter {
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 214, 79, 0.8);
+    }
+    .content {
+      flex-direction: column;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-content: center;
+      height: fit-content;
+      width: 80%;
+      transform: all linear 5s;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      animation: credits 30s linear forwards;
+    }
+    .title {
+      margin-top: 0px;
+      font-family: "IrishGrover";
+      color: #983611;
+      font-size: 48px;
+    }
+    .Text {
+      font-family: "IrishGrover";
+      color: #983611;
+      font-weight: normal;
+    }
+  }
+  #loadingScreen {
+    display: none;
+    grid-area: 1/1;
+    z-index: 12;
+    width: 100%;
+    height: 100%;
+    background-image: url("../assets/backgrounds/bonbon.png");
+    background-size: cover;
+    transition: opacity ease 0.3s;
+    gap: 20px;
+    .filter {
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 214, 79, 0.8);
+    }
+    #abiRun {
+      display: flex;
+      margin-top: -100px;
+      width: 100px;
+      height: 100px;
+      transition: all ease 0.3s;
+      .frameContainer {
+        width: 100px;
+        height: 100px;
+        margin-top: 20px;
+        #frame1,
+        #frame2,
+        #frame3 {
+          filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+          opacity: 0;
+          position: fixed;
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          background-size: 100% 100%;
+          width: 100px;
+          height: 100px;
+          animation: bob 0.75s ease infinite;
+        }
+        #frame1 {
+          opacity: 1;
+          background-image: url("../assets/elements/abirunning1.png");
+        }
+        #frame2 {
+          background-image: url("../assets/elements/abirunning2.png");
+        }
+        #frame3 {
+          background-image: url("../assets/elements/abirunning3.png");
+        }
+      }
+    }
+    .Text {
+      font-family: "IrishGrover";
+      color: #983611;
+      font-weight: normal;
+      font-size: 48px;
+    }
+    #loadingContainer {
+      width: 250px;
+      height: 6px;
+      background: #eecc88;
+      border: 2px solid #983611;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    #loadingBar {
+      margin-top: -2px;
+      transition: width ease 0.2s;
+      width: 0%;
+      height: 20px;
+      background: #983611;
+    }
+  }
+  #dialogueBox {
+    border-image-slice: 137 137 137 137;
+    border-image-width: 20px 20px 20px 20px;
+    border-image-outset: 0px 0px 0px 0px;
+    border-image-repeat: stretch stretch;
+    border-image-source: url("../assets/elements/borderbox.png");
+    border-radius: 50px;
+    border-style: solid;
+    background-color: #eab879;
+    grid-area: 1/1;
+    z-index: 12;
+    display: none;
+    width: 98%;
+    height: 200px;
+    position: inherit;
+    bottom: 0;
+    margin-bottom: 20px;
+    animation: pop-in 0.2s ease;
+    filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    #dialogueContainer {
+      text-align: justify;
+      line-height: 20px;
+      font-family: "pixel";
+      color: #000;
+      font-weight: normal;
+      font-size: 20px;
+      padding-left: 25px;
+      padding-top: 25px;
+      padding-right: 25px;
+      padding-bottom: 25px;
+    }
+    #dialogueNext {
+      display: none;
+      position: inherit;
+      right: 15px;
+      bottom: 20px;
+      width: 40px;
+      height: 30px;
+      background-image: url("../assets/elements/next_button.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      cursor: pointer;
+      animation: pop-in 0.3s ease;
+    }
+    #characterContainer {
+      width: 180px;
+      height: 180px;
+      animation:
+        pop-in ease 0.2s 1 forwards,
+        character-idle ease-in-out 3s infinite;
+      position: absolute;
+      display: none;
+      bottom: 202px;
+      #mouthClose {
+        display: flex;
+        position: inherit;
+        width: 100%;
+        height: 100%;
+        background-image: transparent;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+        background-size: 100% 100%;
+      }
+      #mouthOpen {
+        opacity: 0;
+        display: flex;
+        position: inherit;
+        width: 100%;
+        height: 100%;
+        background-image: transparent;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+        background-size: 100% 100%;
+      }
+    }
+    #characterContainer.flipped {
+      right: 0px;
+      #mouthOpen {
+        transform: scaleX(-1);
+      }
+      #mouthClose {
+        transform: scaleX(-1);
+      }
+    }
+  }
+  #notification {
+    display: flex;
+    position: absolute;
+    top: -250px;
+    right: 10px;
+    grid-area: 1/1;
+    z-index: 26;
+    width: 200px;
+    height: 100px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-image-slice: 137 137 137 137;
+    border-image-width: 20px 20px 20px 20px;
+    border-image-outset: 0px 0px 0px 0px;
+    border-image-repeat: stretch stretch;
+    border-image-source: url("../assets/elements/borderbox.png");
+    border-radius: 50px;
+    border-style: solid;
+    background-color: #d9935f;
+    align-items: center;
+    transition: all ease 0.3s;
+    gap: 10px;
+    #notifLogo {
+      width: 40px;
+      height: 40px;
+      background-image: url("../assets/elements/glossary.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+    }
+    #notifText {
+      font-family: "Glossary";
+      font-size: 24px;
+      color: #66240b;
+    }
+  }
+  #choices {
+    display: none;
+    grid-area: 1/1;
+    z-index: 12;
+    position: fixed;
+    bottom: 0;
+    left: 0px;
+    width: 100%;
+    height: fit-content;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    gap: 5px;
+    animation: pop-in 0.2s ease;
+    #characterwithdialogue {
+      display: flex;
+      width: 100%;
+      height: fit-content;
+      align-items: center;
+      margin-bottom: -5px;
+      gap: 2px;
+      #choicecharacterContainer {
+        width: 180px;
+        height: 180px;
+        animation:
+          pop-in ease 0.2s 1 forwards,
+          character-idle ease-in-out 3s infinite;
+        display: flex;
+        #choicemouthClose {
+          opacity: 0;
+          display: flex;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          background-image: transparent;
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+          background-size: 100% 100%;
+        }
+        #choicemouthOpen {
+          opacity: 0;
+          display: flex;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          background-image: transparent;
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+          background-size: 100% 100%;
+        }
+      }
+      #choicecharacterContainer.flipped {
+        right: 0px;
+        #mouthOpen {
+          transform: scaleX(-1);
+        }
+        #mouthClose {
+          transform: scaleX(-1);
+        }
+      }
+      #choiceDialogue {
+        border-image-slice: 137 137 137 137;
+        border-image-width: 20px 20px 20px 20px;
+        border-image-outset: 0px 0px 0px 0px;
+        border-image-repeat: stretch stretch;
+        border-image-source: url("../assets/elements/borderbox.png");
+        border-radius: 50px;
+        border-style: solid;
+        background-color: #eab879;
+        width: 150px;
+        height: 120px;
+        text-align: justify;
+        line-height: 20px;
+        font-family: "pixel";
+        color: #000;
+        font-weight: normal;
+        font-size: 20px;
+        padding-left: 25px;
+        padding-top: 25px;
+        padding-right: 25px;
+        padding-bottom: 25px;
+      }
+    }
+    #timerContainer {
+      display: none;
+      width: 94%;
+      max-width: 400px;
+      height: 10px;
+      background-color: #66240b;
+      border: 5px solid #983611;
+      border-radius: 10px;
+      overflow: hidden;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    #timerBar {
+      height: 100%;
+      width: 0%;
+      background: lime;
+      border-radius: 10px 0 0 10px;
+      transition:
+        width 0.25s linear,
+        background 0.5s ease;
+    }
+    #choiceContainer {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 2px;
+      div:nth-child(1) {
+        animation-delay: 0s;
+      }
+      div:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      div:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+    }
+    #choice1,
+    #choice2,
+    #choice3 {
+      display: none;
+      cursor: pointer;
+      border: none;
+      opacity: 0;
+      overflow: visible;
+      justify-content: center;
+      align-items: center;
+      text-align: justify;
+      font-family: "pixel";
+      font-size: 20px;
+      width: 84%;
+      height: fit-content;
+      min-height: 25px;
+      background-color: #fe9c54;
+      border-image-slice: 137 137 137 137;
+      border-image-width: 20px 20px 20px 20px;
+      border-image-outset: 0px 0px 0px 0px;
+      border-image-repeat: stretch stretch;
+      border-image-source: url("../assets/elements/borderbox.png");
+      border-radius: 50px;
+      border-style: solid;
+      padding: 25px;
+      background-origin: padding-box;
+      background-clip: padding-box;
+      filter: drop-shadow(2px 2px 100px rgba(0, 0, 0, 0.6));
+      transition: all 0.1s ease;
+      animation: pop-in-answers 0.2s ease 1 forwards;
+    }
+    #choice1.wrong,
+    #choice2.wrong,
+    #choice3.wrong {
+      background-color: rgba(255, 0, 0, 0.5);
+      background-blend-mode: multiply;
+      transition: all ease-out 0.2s;
+    }
+    #choice1.right,
+    #choice2.right,
+    #choice3.right {
+      background-color: rgba(0, 255, 0, 0.5);
+      background-blend-mode: multiply;
+      transition: all ease-out 0.2s;
+    }
+  }
+  #cutscenePanelOne {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.3s ease;
+    overflow: hidden;
+    .shipContainer {
+      width: 100%;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      display: flex;
+      border: 2px solid black;
+    }
+    .ship {
+      animation: shipMove 10s linear infinite;
+      margin-top: -250px;
+      margin-right: 140%;
+      height: 150px;
+    }
+  }
+  #cutscenePanelTwo {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    animation: fadeIn 0.2s ease;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    .prop {
+      display: flex;
+      width: 200px;
+      height: 200px;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      #letterOpen,
+      #letterClose,
+      #phoneAnswered,
+      #phoneRinging {
+        position: fixed;
+        left: 0px;
+        top: 0px;
+        display: flex;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        background-image: transparent;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        background-size: 100% 100%;
+      }
+      #letterClose {
+        background-image: url("../assets/elements/envelope.png");
+        scale: 0.75;
+        transform: rotate(7deg);
+      }
+      #letterOpen {
+        background-image: url("../assets/elements/opened_envelope.png");
+      }
+      #phoneRinging {
+        background-image: url("../assets/elements/phoneRinging.png");
+        animation: shake 0.5s ease infinite;
+      }
+      #phoneAnswered {
+        background-image: url("../assets/elements/phoneAnswered.png");
+      }
+    }
+  }
+  #cutscenePanelThree {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+  }
+  #cutscenePanelFour {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+  }
+  #cutscenePanelFive {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+  }
+  #cutscenePanelSix {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+  }
+  #cutscenePanelSeven {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+  }
+  #cutscenePanelEight,
+  #cutscenePanelNine,
+  #cutscenePanelTen {
+    display: none;
+    grid-area: 1/1;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+  }
+  #cardFlipScreen {
+    display: none;
+    grid-area: 1/1;
+    flex-direction: column;
+    align-items: center;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    background-color: #ffbf7d;
+    background-image: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    transition: all linear 0.3s;
+    gap: 20px;
+    animation: fadeIn 0.2s ease;
+    overflow: hidden;
+    .Text {
+      margin-top: 30px;
+      font-family: IrishGrover;
+      color: #983611;
+      font-weight: normal;
+      font-size: 28px;
+    }
+    .flipCardsContainer {
+      display: flex;
+      gap: 10px;
+      width: 90%;
+      height: fit-content;
+      margin-top: -20px;
+      table {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        border-spacing: 10px;
+      }
+      #flipCard1,
+      #flipCard2,
+      #flipCard3,
+      #flipCard4,
+      #flipCard5,
+      #flipCard6,
+      #flipCard7,
+      #flipCard8,
+      #flipCard9,
+      #flipCard10,
+      #flipCard11,
+      #flipCard12 {
+        display: flex;
+      }
+      .card {
+        width: 80px;
+        height: 130px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        transform-style: preserve-3d;
+      }
+      .card.flipped .card-inner,
+      .card.lockedflipped .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-front,
+      .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 12px;
+        overflow: hidden;
+        filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      }
+
+      .card-front {
+        background-image: url("../assets/elements/card_back.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        background-size: 100% 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0);
+        background-blend-mode: multiply;
+        transition: all ease-out 0.5s;
+      }
+
+      .card-back {
+        background-image: url("../assets/elements/card_front.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        background-size: 100% 100%;
+        font-family: IrishGrover;
+        color: #983611;
+        font-weight: normal;
+        font-size: 14px;
+        transform: rotateY(180deg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0);
+        background-blend-mode: multiply;
+        transition: all ease-out 0.5s;
+      }
+      .card.wrong {
+        .card-back {
+          background-color: rgba(255, 0, 0, 0.5);
+          background-blend-mode: multiply;
+          transition: all ease-out 0.2s;
+        }
+        .card-front {
+          background-color: rgba(255, 0, 0, 0.5);
+          background-blend-mode: multiply;
+          transition: all ease-out 0.2s;
+        }
+      }
+      .card.right {
+        .card-back {
+          background-color: rgba(0, 255, 0, 0.5);
+          background-blend-mode: multiply;
+          transition: all ease-out 0.2s;
+        }
+        .card-front {
+          background-color: rgba(0, 255, 0, 0.5);
+          background-blend-mode: multiply;
+          transition: all ease-out 0.2s;
+        }
+      }
+    }
+  }
+  #pauseButton {
+    display: none;
+    grid-area: 1/1;
+    z-index: 20;
+    position: fixed;
+    top: 10px;
+    left: 15px;
+    width: 40px;
+    height: 40px;
+    background-image: url("../assets/elements/Pause_Button.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+    animation: pop-in 0.2s ease;
+  }
+  #map {
+    display: none;
+    grid-area: 1/1;
+    z-index: 12;
+    width: 100%;
+    height: 100%;
+    background-image: url("../assets/backgrounds/bonbon.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-size: 100% 100%;
+    #filter {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 214, 79, 0.8);
+    }
+    .map {
+      width: 100%;
+      height: 100%;
+      background-image: url("../assets/elements/map.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      transition: all ease 0.3s;
+    }
+    #location1,
+    #location2,
+    #location3,
+    #location4,
+    #location5,
+    #location6,
+    #location7 {
+      display: none;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-image: url("../assets/elements/pin.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-size: 100% 100%;
+      filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.6));
+      animation: bob 1s ease-in-out infinite;
+      #locTag {
+        display: flex;
+        width: fit-content;
+        height: fit-content;
+        white-space: nowrap;
+        background-color: rgba(0, 0, 0, 0.5);
+        border-radius: 5px;
+        color: whitesmoke;
+        margin-top: 40px;
+        font-family: pixel;
+        padding: 5px 10px;
+      }
+    }
+    #location1 {
+      position: fixed;
+      top: 50%;
+      left: 23%;
+    }
+    #location2 {
+      position: fixed;
+      top: 58%;
+      left: 40%;
+    }
+    #location3 {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+    }
+    #location4 {
+      position: fixed;
+      top: 20%;
+      left: 60%;
+    }
+    #location5 {
+      position: fixed;
+      top: 5%;
+      left: 50%;
+    }
+    #location6 {
+      position: fixed;
+      top: 14%;
+      left: 42%;
+    }
+    #location7 {
+      position: fixed;
+      top: 33%;
+      left: 36%;
+    }
+  }
+}
+
+@keyframes load {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes splash {
+  0% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    filter: brightness(0);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shipMove {
+  0% {
+    margin-right: 140%;
+  }
+  10% {
+    margin-top: -250px;
+  }
+  20% {
+    margin-top: -255px;
+  }
+  30% {
+    margin-top: -250px;
+  }
+  40% {
+    margin-top: -255px;
+  }
+  50% {
+    margin-top: -250px;
+  }
+  60% {
+    margin-top: -255px;
+  }
+  70% {
+    margin-top: -250px;
+  }
+  80% {
+    margin-top: -255px;
+  }
+  90% {
+    margin-top: -250px;
+  }
+  100% {
+    margin-top: -255px;
+    margin-right: -140%;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.5);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes pop-in-answers {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes character-idle {
+  0% {
+    height: 180px;
+  }
+  50% {
+    height: 185px;
+  }
+  100% {
+    height: 180px;
+  }
+}
+@keyframes bob {
+  0% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -5px;
+  }
+  100% {
+    margin-top: 0px;
+  }
+}
+
+@keyframes scalebobbing {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shake {
+  0% {
+    transform: rotate(10deg);
+  }
+  25% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes credits {
+  0% {
+    bottom: -200%;
+  }
+  100% {
+    bottom: 250%;
+  }
+}
+.fadeOut {
+  animation: fadeOut ease 0.3s;
+  animation-fill-mode: forwards;
+}
+.splash {
+  animation: splash 2s ease;
+  animation-fill-mode: forwards;
+}
+.pop-in {
+  animation: pop-in 0.2s ease 1 forward;
+}
+.AudioPlaying {
+  animation: scalebobbing 0.75s ease infinite;
+  transition: all ease;
+}
+a,
+button,
+div {
+  /*Prevents highlighting of blue around elements when clicking on mobile*/
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-focus-ring-color: transparent;
+}
+.subtleLongPress {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px; /* bigger so it's visible */
+  color: rgba(255, 255, 255, 0.8); /* bright enough to see */
+  font-family: Arial, sans-serif;
+  pointer-events: none; /* won't block clicks */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* makes it readable on any background */
+  z-index: 500;
+  background: none; /* no rectangle */
+  padding: 0;
+  transition: opacity 0.5s; /* smooth fade if needed */
+}
